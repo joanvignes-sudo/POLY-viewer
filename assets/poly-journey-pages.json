@@ -1,0 +1,402 @@
+[
+  {
+    "path": "anatomie-evenements.html",
+    "section": "comprendre",
+    "title": "Anatomie du vivant dans le temps"
+  },
+  {
+    "path": "anatomie.html",
+    "section": "corps",
+    "title": "Référence anatomique humaine"
+  },
+  {
+    "path": "atelier.html",
+    "section": "experimenter",
+    "title": "L’atelier des chaînes"
+  },
+  {
+    "path": "c1.html",
+    "section": "corps",
+    "title": "Nerf vague C1, du segment à la coupe"
+  },
+  {
+    "path": "c13.html",
+    "section": "preuves",
+    "title": "explorer C13"
+  },
+  {
+    "path": "calibration.html",
+    "section": "preuves",
+    "title": "Échelles et mesures du nerf vague"
+  },
+  {
+    "path": "canaux.html",
+    "section": "corps",
+    "title": "Canaux et mise au point"
+  },
+  {
+    "path": "canon.html",
+    "section": "preuves",
+    "title": "canon de représentation v0.92"
+  },
+  {
+    "path": "chaines.html",
+    "section": "experimenter",
+    "title": "comprendre les émotions"
+  },
+  {
+    "path": "cogitate.html",
+    "section": "preuves",
+    "title": "COGITATE : événements et réponses cérébrales"
+  },
+  {
+    "path": "compare.html",
+    "section": "experimenter",
+    "title": "comparer deux contextes"
+  },
+  {
+    "path": "compartiments.html",
+    "section": "corps",
+    "title": "Des repères aux images H01"
+  },
+  {
+    "path": "comprendre.html",
+    "section": "comprendre",
+    "title": "Comprendre POLY · Par où commencer ?"
+  },
+  {
+    "path": "corps.html",
+    "section": "corps",
+    "title": "Le corps en mouvement"
+  },
+  {
+    "path": "cortex.html",
+    "section": "corps",
+    "title": "Du cortex aux couches"
+  },
+  {
+    "path": "documents.html",
+    "section": "preuves",
+    "title": "comprendre les émotions"
+  },
+  {
+    "path": "dossiers.html",
+    "section": "preuves",
+    "title": "Dossiers et sources"
+  },
+  {
+    "path": "emotions-films.html",
+    "section": "preuves",
+    "title": "expériences humaines et émotions"
+  },
+  {
+    "path": "emotions-humain.html",
+    "section": "preuves",
+    "title": "expériences humaines et émotions"
+  },
+  {
+    "path": "emotions.html",
+    "section": "experimenter",
+    "title": "explorer le cœur et les émotions"
+  },
+  {
+    "path": "etat-scientifique.html",
+    "section": "preuves",
+    "title": "État canonique v0.129.0"
+  },
+  {
+    "path": "glossaire.html",
+    "section": "comprendre",
+    "title": "Glossaire POLY · bibliothèque visuelle v0.22"
+  },
+  {
+    "path": "histologie.html",
+    "section": "corps",
+    "title": "Dans le tissu humain"
+  },
+  {
+    "path": "humains.html",
+    "section": "preuves",
+    "title": "Trois expériences humaines"
+  },
+  {
+    "path": "immunohistochimie.html",
+    "section": "corps",
+    "title": "Immunohistochimie du nerf vague"
+  },
+  {
+    "path": "index.html",
+    "section": null,
+    "title": "Comprendre le vivant, pas à pas"
+  },
+  {
+    "path": "micro.html",
+    "section": "corps",
+    "title": "Animation de l’intervalle"
+  },
+  {
+    "path": "microscopie.html",
+    "section": "corps",
+    "title": "Du neurone aux images microscopiques H01"
+  },
+  {
+    "path": "microstructures.html",
+    "section": "corps",
+    "title": "Du cortex aux couches"
+  },
+  {
+    "path": "neurones.html",
+    "section": "corps",
+    "title": "Neurones humains"
+  },
+  {
+    "path": "organes.html",
+    "section": "corps",
+    "title": "Organes et nerf vague"
+  },
+  {
+    "path": "pedagogie.html",
+    "section": "comprendre",
+    "title": "comprendre les émotions"
+  },
+  {
+    "path": "raccord.html",
+    "section": "corps",
+    "title": "Du champ au montage"
+  },
+  {
+    "path": "reference.html",
+    "section": "corps",
+    "title": "Réseaux anatomiques de référence"
+  },
+  {
+    "path": "revue544.html",
+    "section": "preuves",
+    "title": "Revue des 544 intervalles"
+  },
+  {
+    "path": "sacrum-recalage.html",
+    "section": "corps",
+    "title": "Audit du recalage du sacrum"
+  },
+  {
+    "path": "simulateur/cogitate/index.html",
+    "section": "preuves",
+    "title": "Explorer COGITATE"
+  },
+  {
+    "path": "simulateur/membrane/web/index.html",
+    "section": "experimenter",
+    "title": "atlas et modèle de membrane"
+  },
+  {
+    "path": "simulateur/web/anatomy.html",
+    "section": "corps",
+    "title": "Explorer le corps"
+  },
+  {
+    "path": "simulateur/web/assemblage.html",
+    "section": "corps",
+    "title": "Atelier d'assemblage"
+  },
+  {
+    "path": "simulateur/web/attache-biceps.html",
+    "section": "corps",
+    "title": "Biceps et radius"
+  },
+  {
+    "path": "simulateur/web/attachments.html",
+    "section": "corps",
+    "title": "Rattachements anatomiques"
+  },
+  {
+    "path": "simulateur/web/audit-thermique.html",
+    "section": "preuves",
+    "title": "Lecture d’un audit thermique natif"
+  },
+  {
+    "path": "simulateur/web/body-light.html",
+    "section": "corps",
+    "title": "Corps léger, recherche anatomique"
+  },
+  {
+    "path": "simulateur/web/body-region-lab.html",
+    "section": "corps",
+    "title": "Laboratoire 3D régional non publié"
+  },
+  {
+    "path": "simulateur/web/bone-review-lab.html",
+    "section": "corps",
+    "title": "Revue osseuse DB indépendante"
+  },
+  {
+    "path": "simulateur/web/cerveau.html",
+    "section": null,
+    "title": "Comprendre le vivant, pas à pas"
+  },
+  {
+    "path": "simulateur/web/couverture.html",
+    "section": "preuves",
+    "title": "avancement et repères"
+  },
+  {
+    "path": "simulateur/web/day-journal.html",
+    "section": "experimenter",
+    "title": "Journal déclaré de 24 heures"
+  },
+  {
+    "path": "simulateur/web/echange-thermique.html",
+    "section": "experimenter",
+    "title": "Échange thermique natif"
+  },
+  {
+    "path": "simulateur/web/emdr-protocole.html",
+    "section": "preuves",
+    "title": "Protocole EEG et EMDR"
+  },
+  {
+    "path": "simulateur/web/emotion-protocole.html",
+    "section": "preuves",
+    "title": "corps, sensations et émotions"
+  },
+  {
+    "path": "simulateur/web/experience-lumiere.html",
+    "section": "experimenter",
+    "title": "expérience lumière en recherche"
+  },
+  {
+    "path": "simulateur/web/index.html",
+    "section": "corps",
+    "title": "Corps en action"
+  },
+  {
+    "path": "simulateur/web/inventory.html",
+    "section": "preuves",
+    "title": "Référentiel du vivant"
+  },
+  {
+    "path": "simulateur/web/metabolic-network-lab.html",
+    "section": "experimenter",
+    "title": "Croisements métaboliques"
+  },
+  {
+    "path": "simulateur/web/muscles.html",
+    "section": "corps",
+    "title": "Catalogue des muscles"
+  },
+  {
+    "path": "simulateur/web/nerve-pilot-documentation.html",
+    "section": "corps",
+    "title": "Médian et ulnaire documentaires"
+  },
+  {
+    "path": "simulateur/web/observations-lumiere.html",
+    "section": "preuves",
+    "title": "mesures humaines lumière"
+  },
+  {
+    "path": "simulateur/web/observations-temperature.html",
+    "section": "preuves",
+    "title": "Observations thermiques humaines"
+  },
+  {
+    "path": "simulateur/web/observations-thermiques.html",
+    "section": "preuves",
+    "title": "Observations thermiques humaines"
+  },
+  {
+    "path": "simulateur/web/p2-laboratoire.html",
+    "section": "experimenter",
+    "title": "noyau synthétique P2"
+  },
+  {
+    "path": "simulateur/web/poly-atelier.html",
+    "section": "experimenter",
+    "title": "Atelier fonctionnel"
+  },
+  {
+    "path": "simulateur/web/protocol-heart-reference.html",
+    "section": "preuves",
+    "title": "Contexte cardiaque de référence"
+  },
+  {
+    "path": "simulateur/web/recette-repos.html",
+    "section": "preuves",
+    "title": "Recette de l’assemblage"
+  },
+  {
+    "path": "simulateur/web/recherche.html",
+    "section": "preuves",
+    "title": "Expériences et preuves"
+  },
+  {
+    "path": "simulateur/web/reference-region-lab.html",
+    "section": "corps",
+    "title": "Référence membres et tronc par blocs"
+  },
+  {
+    "path": "simulateur/web/registration-source-da.html",
+    "section": "corps",
+    "title": "Trapèzes et coccyx · source DA"
+  },
+  {
+    "path": "simulateur/web/repos-debout.html",
+    "section": "preuves",
+    "title": "Périmètre du repos debout"
+  },
+  {
+    "path": "simulateur/web/sacrococcygeal-joint.html",
+    "section": "corps",
+    "title": "Repères réels de la jonction sacro-coccygienne"
+  },
+  {
+    "path": "simulateur/web/sacrum-annotation.html",
+    "section": "corps",
+    "title": "Annotation des repères du sacrum"
+  },
+  {
+    "path": "simulateur/web/skeleton-region-lab.html",
+    "section": "corps",
+    "title": "Squelette source par blocs"
+  },
+  {
+    "path": "simulateur/web/studio.html",
+    "section": "experimenter",
+    "title": "Et si le vivant avait une bande-son ?"
+  },
+  {
+    "path": "simulateur/web/temperature-calcul.html",
+    "section": "experimenter",
+    "title": "Calcul thermique local"
+  },
+  {
+    "path": "simulateur/web/temperature-debout.html",
+    "section": "experimenter",
+    "title": "Équilibre thermique debout T4"
+  },
+  {
+    "path": "simulateur/web/temperature-frontieres.html",
+    "section": "experimenter",
+    "title": "Air et rayonnement"
+  },
+  {
+    "path": "simulateur/web/temperature-recherche.html",
+    "section": "experimenter",
+    "title": "température en recherche"
+  },
+  {
+    "path": "simulateur/web/travaux.html",
+    "section": "parcours",
+    "title": "Tous les parcours"
+  },
+  {
+    "path": "suite.html",
+    "section": "preuves",
+    "title": "Préparer la suite"
+  },
+  {
+    "path": "trajets.html",
+    "section": "corps",
+    "title": "Parcours dans le squelette H01"
+  }
+]
