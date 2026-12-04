@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html data-poly-journey="studio" lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>POLY · Laboratoire 3D régional non publié</title>
 <meta name="description" content="Prototype interne de lecture des maillages anatomiques d'origine par blocs avec provenance, sélection et libération GPU.">
 <link rel="stylesheet" href="body-region-lab.css"><link rel="stylesheet" href="cogitate-scene.css"><link rel="stylesheet" href="recovered-work.css">
@@ -13,11 +13,11 @@ document.addEventListener('DOMContentLoaded',()=>{if(!state.module_ready&&pendin
 window.addEventListener('poly-module-ready',()=>{state.module_ready=true;clearTimeout(timer);if(original!==null){const host=document.getElementById('loading');host.textContent=original;host.setAttribute('role','status');}const button=document.getElementById('module-startup-reload');if(button){button.onclick=null;button.remove();}},{once:true});})();
 </script>
 <script type="module" src="body-region-lab.mjs"></script>
-</head><body>
-<a class="skip" href="#main">Aller à la démonstration</a>
-<header><a href="../../index.html" class="logo">POLY <small>/ LABORATOIRE ANATOMIQUE</small></a><nav><a href="day-journal.html">Journal déclaré 24 h</a><a href="anatomy.html">Parcours anatomiques</a><a href="body-light.html">Mode léger</a><a href="index.html">Corps 3D classique</a></nav></header>
-<main id="main">
-<section class="hero"><p class="kicker">PROTOTYPE INTERNE · NON DÉPLOYÉ</p>
+<!-- poly-journey-assets:start --><link rel="stylesheet" href="../../assets/poly-journey.css?v=1"><script>if(window.self!==window.top)document.documentElement.setAttribute('data-poly-embedded','true');</script><!-- poly-journey-assets:end --></head><body><!-- poly-journey:start -->
+<div class="poly-wayfinding" role="banner"><div class="poly-way-inner"><div class="poly-way-top"><a class="poly-home" href="../../index.html" aria-label="POLY · accueil">POLY <span>Le vivant, pas à pas.</span></a><nav class="poly-global-nav" aria-label="Parcours POLY"><a href="../../comprendre.html">Comprendre</a><a href="anatomy.html" aria-current="true">Explorer le corps</a><a href="studio.html">Expérimenter</a><a href="recherche.html">Consulter les preuves</a><a href="travaux.html">Tous les parcours</a></nav></div><div class="poly-breadcrumb"><a href="../../index.html">Accueil</a><span aria-hidden="true">/</span><span class="poly-page-label" aria-current="page">Laboratoire 3D régional non publié</span><a class="poly-guide-link" href="../../comprendre.html">Première visite ? Commence ici</a></div></div></div>
+<!-- poly-journey:end --><a class="skip" href="#main">Aller à la démonstration</a>
+<header class="poly-local-header"><a href="../../index.html" class="logo">POLY <small>/ LABORATOIRE ANATOMIQUE</small></a><details class="poly-local-links"><summary>Raccourcis de cette page</summary><nav><a href="day-journal.html">Journal déclaré 24 h</a><a href="anatomy.html">Parcours anatomiques</a><a href="body-light.html">Mode léger</a><a href="index.html">Corps 3D classique</a></nav></details></header>
+<main id="main"><!-- poly-start:start --><div class="poly-start"><p><strong>Atelier local</strong></p><p>Cet outil nécessite des blocs de données de travail qui ne sont pas distribués sur le site public. Pour explorer dès maintenant, utilise le catalogue léger ou les parcours publics. <a href="anatomy.html">Voir les parcours publics</a></p></div><!-- poly-start:end --><section class="hero"><p class="kicker">PROTOTYPE INTERNE · NON DÉPLOYÉ</p>
 <h1>Charger une région. Conserver sa preuve.</h1>
 <p>Ce banc d'essai affiche les véritables triangles du maillage de référence, par blocs indépendants. Chaque bloc doit passer les contrôles SHA256 avant d'entrer dans la scène. Lorsque le bloc est libéré, ses géométries et matériaux Three.js sont détruits.</p>
 <div class="chips"><span>918 identités de source</span><span>13 blocs candidats</span><span>Aucun maillage créé de toutes pièces</span><span>Aucune insertion musculaire validée</span></div>
