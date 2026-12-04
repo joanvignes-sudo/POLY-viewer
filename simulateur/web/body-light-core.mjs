@@ -1,5 +1,6 @@
 // Strictly lightweight 2D locator built from the source atlas *metadata*, not source triangles.
 // Bounding rectangles and dots are orientation/extent aids, not reconstructed anatomy.
+import {anatomyId} from './reader-context.mjs';
 export const GROUPS=Object.freeze({
  skeletal:'Squelette',muscular:'Muscles',nervous:'Système nerveux',
  circulatory:'Cœur et vaisseaux',respiratory:'Poumons et voies aériennes',
@@ -25,14 +26,16 @@ export function atlasSystem(s){
 export function makeLiteCatalogue(meta){
  validateBodyMetadata(meta);
  const records=meta.structures.map((s,index)=>({
+  id:anatomyId(s),
   index,
   name:s.name,
   path:[...s.path],
   system:atlasSystem(s),
   bounds:s.bounds.map(x=>[...x]),
   source_node:s.node??null,
-  search:simplify([s.name,...s.path].join(' '))
+  search:simplify([s.name,...s.path,/_L(?:_|$)/.test(s.name)?'left':'',/_R(?:_|$)/.test(s.name)?'right':''].join(' '))
  }));
+ check(new Set(records.map(r=>r.id)).size===records.length,'Identifiants anatomiques sources dupliqués');
  const global=[[Infinity,Infinity,Infinity],[-Infinity,-Infinity,-Infinity]];
  for(const r of records)for(let k=0;k<3;k++){global[0][k]=Math.min(global[0][k],r.bounds[0][k]);global[1][k]=Math.max(global[1][k],r.bounds[1][k]);}
  check(global.every(row=>row.every(Number.isFinite)),'Limites globales absentes');
@@ -42,8 +45,19 @@ export function makeLiteCatalogue(meta){
 export function filterLite(catalog,{system='skeletal',query=''}={}){
  const q=simplify(query.trim());
  check(system==='all'||Object.hasOwn(GROUPS,system),'Système inconnu');
- return catalog.records.filter(x=>(system==='all'||x.system===system)&&(!q||x.search.includes(q)));
+ const words=q.split(/[\s_]+/).filter(Boolean).map(word=>ANATOMY_SYNONYMS[word]||[word]);
+ return catalog.records.filter(x=>(system==='all'||x.system===system)&&(!q||x.search.includes(q)||words.every(options=>options.some(term=>x.search.includes(term)))));
 }
+// Small, explicit vocabulary bridge: source atlas names remain visible and unchanged.
+export const ANATOMY_SYNONYMS=Object.freeze({
+ coeur:['heart'],cerveau:['brain','cerebr'],cervelet:['cerebell'],poumon:['lung'],poumons:['lung'],
+ foie:['liver'],rein:['kidney'],reins:['kidney'],estomac:['stomach'],intestin:['intestin'],
+ artere:['artery','arteries'],arteres:['artery','arteries'],veine:['vein'],veines:['vein'],
+ nerf:['nerve'],nerfs:['nerve'],moelle:['marrow','spinal_cord'],epiniere:['spinal_cord'],peau:['skin'],
+ crane:['skull','cranium'],femur:['femur'],rotule:['patella'],omoplate:['scapula'],
+ humerus:['humerus'],tibia:['tibia'],perone:['fibula'],clavicule:['clavicle'],
+ gauche:['left'],droit:['right'],droite:['right'],vessie:['bladder'],oeil:['eye'],yeux:['eye']
+});
 export function projectLiteBox(item,global,view='front',width=600,height=680,pad=30){
  check(view==='front'||view==='side','Vue indisponible');
  const a=view==='front'?0:2,b=1,lo=global[0],hi=global[1];

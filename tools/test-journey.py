@@ -23,6 +23,7 @@ NAV = {
     "experimenter": "simulateur/web/studio.html",
     "preuves": "simulateur/web/recherche.html",
     "parcours": "simulateur/web/travaux.html",
+    "contribuer": "contribuer.html",
 }
 
 
@@ -126,7 +127,7 @@ class JourneyTests(unittest.TestCase):
     def test_added_links_and_fragments_resolve(self):
         for path, source in self.sources.items():
             additions = block(source, "poly-journey") + block(source, "poly-start")
-            if path == "comprendre.html":
+            if path in {"comprendre.html", "connaissances.html", "fiche.html", "contribuer.html", "feuille-de-route.html"}:
                 additions = source
             for href in Document(additions).links:
                 with self.subTest(page=path, link=href):

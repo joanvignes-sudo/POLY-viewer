@@ -13,6 +13,7 @@ NAV = [
     ('experimenter', 'Expérimenter', 'simulateur/web/studio.html'),
     ('preuves', 'Consulter les preuves', 'simulateur/web/recherche.html'),
     ('parcours', 'Tous les parcours', 'simulateur/web/travaux.html'),
+    ('contribuer', 'Contribuer', 'contribuer.html'),
 ]
 PROOFS = {'c13','cogitate','humains','emotions-humain','emotions-films','recherche','emdr-protocole','emotion-protocole','protocol-heart-reference','etat-scientifique','documents','dossiers','canon','calibration','couverture','inventory','recette-repos','repos-debout','audit-thermique','revue544','suite'}
 EXPERIMENTS = {'studio','metabolic-network-lab','poly-atelier','atelier','chaines','emotions','compare','experience-lumiere','p2-laboratoire','day-journal','echange-thermique'}
@@ -29,6 +30,7 @@ GUIDES = {
 def group(path, source):
     stem = Path(path).stem
     if path == 'index.html' or path == 'simulateur/web/cerveau.html': return None
+    if stem in {'contribuer','fiche','connaissances','feuille-de-route'}: return 'contribuer'
     if stem in {'comprendre','anatomie-evenements','pedagogie','glossaire'}: return 'comprendre'
     if stem == 'travaux': return 'parcours'
     if stem in PROOFS or stem.startswith('observations-') or 'cogitate/' in path: return 'preuves'
@@ -71,6 +73,7 @@ def generate():
         source=re.sub(r'<!-- poly-journey:start -->.*?<!-- poly-journey:end -->\n?', '', source, flags=re.S)
         source=re.sub(r'<!-- poly-journey-assets:start -->.*?<!-- poly-journey-assets:end -->\n?', '', source, flags=re.S)
         source=re.sub(r'<!-- poly-start:start -->.*?<!-- poly-start:end -->\n?', '', source, flags=re.S)
+        source=re.sub(r'<!-- poly-context:start -->.*?<!-- poly-context:end -->\n?', '', source, flags=re.S)
         source=explicit_document(source)
         if 'data-poly-journey=' not in source:
             source=source.replace('<html ', '<html data-poly-journey="studio" ', 1)
@@ -84,10 +87,12 @@ def generate():
         label='Accueil' if path in {'index.html','simulateur/web/cerveau.html'} else title
         breadcrumb=f'<a href="{rel(path,"index.html")}">Accueil</a><span aria-hidden="true">/</span>' if label!='Accueil' else ''
         banner=f'''<!-- poly-journey:start -->
-<div class="poly-wayfinding" role="banner"><div class="poly-way-inner"><div class="poly-way-top"><a class="poly-home" href="{rel(path,'index.html')}" aria-label="POLY · accueil">POLY <span>Le vivant, pas à pas.</span></a><nav class="poly-global-nav" aria-label="Parcours POLY">{''.join(links)}</nav></div><div class="poly-breadcrumb">{breadcrumb}<span class="poly-page-label" aria-current="page">{html.escape(label)}</span><a class="poly-guide-link" href="{rel(path,'comprendre.html')}">Première visite ? Commence ici</a></div></div></div>
+<div class="poly-wayfinding" role="banner"><div class="poly-way-inner"><div class="poly-way-top"><a class="poly-home" href="{rel(path,'index.html')}" aria-label="POLY · accueil">POLY <span>Le vivant, pas à pas.</span></a><nav class="poly-global-nav" aria-label="Parcours POLY">{''.join(links)}</nav></div><div class="poly-breadcrumb">{breadcrumb}<span class="poly-page-label" aria-current="page">{html.escape(label)}</span><a class="poly-guide-link" href="{rel(path,'connaissances.html')}">Rechercher une fiche</a><a href="{rel(path,'comprendre.html')}">Première visite ? Commence ici</a></div></div></div>
 <!-- poly-journey:end -->'''
         source=re.sub(r'(<body\b[^>]*>)',lambda m:m[1]+banner,source,count=1)
-        assets=f'''<!-- poly-journey-assets:start --><link rel="stylesheet" href="{rel(path,'assets/poly-journey.css')}?v=1"><script>if(window.self!==window.top)document.documentElement.setAttribute('data-poly-embedded','true');</script><!-- poly-journey-assets:end -->'''
+        context=f'''<!-- poly-context:start --><aside class="poly-context-wrap" aria-label="Partager et contribuer"><details><summary>Partager et enrichir cette référence</summary><div id="poly-context"><a href="{rel(path,'contribuer.html')}">Participer aux échanges publics</a></div></details></aside><!-- poly-context:end -->'''
+        source=source.replace('<!-- poly-journey:end -->','<!-- poly-journey:end -->'+context,1)
+        assets=f'''<!-- poly-journey-assets:start --><link rel="stylesheet" href="{rel(path,'assets/poly-journey.css')}?v=2"><script>if(window.self!==window.top)document.documentElement.setAttribute('data-poly-embedded','true');</script><script type="module" src="{rel(path,'assets/poly-context.mjs')}"></script><!-- poly-journey-assets:end -->'''
         source=source.replace('</head>',assets+'</head>',1)
         # Retain all original tool navigation; make its secondary role explicit.
         def contextual(match):

@@ -1,0 +1,36 @@
+name: Contribution review states
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/contributions.yml']
+  issues:
+    types: [opened]
+permissions:
+  contents: read
+  issues: write
+jobs:
+  prepare-review:
+    if: github.event_name != 'issues' || startsWith(github.event.issue.title, '[POLY ')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const labels = [
+              ['contribution: reçue', 'B7A4FF', 'Proposition reçue, examen à commencer'],
+              ['contribution: discussion', '75E9EB', 'Sources et arguments en cours d’examen'],
+              ['contribution: intégrée', 'D5FF58', 'Modification intégrée et liée au sujet ; aucune validation scientifique implicite'],
+              ['contribution: non retenue', 'B3B5C4', 'Décision motivée conservée dans le sujet']
+            ];
+            for (const [name,color,description] of labels) {
+              try { await github.rest.issues.getLabel({...context.repo, name}); }
+              catch(error) {
+                if(error.status !== 404) throw error;
+                try { await github.rest.issues.createLabel({...context.repo, name, color, description}); }
+                catch(createError) { if(createError.status !== 422) throw createError; }
+              }
+            }
+            if(context.eventName === 'issues') {
+              await github.rest.issues.addLabels({...context.repo,issue_number:context.issue.number,labels:['contribution: reçue']});
+            }

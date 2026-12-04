@@ -1,6 +1,18 @@
 import {GROUPS,makeLiteCatalogue,filterLite,projectLiteBox} from './body-light-core.mjs';
+import {bodyReaderState,publishReaderContext} from './reader-context.mjs';
 const $=id=>document.getElementById(id),svgNS='http://www.w3.org/2000/svg';
 let catalogue=null,filtered=[],selected=null,visibleRows=45;
+function share(historyMode='replace'){
+ publishReaderContext({filename:'body-light.html',state:{structure:selected?.id||'',system:$('system').value,q:$('search').value.slice(0,120),view:$('view').value},id:selected?.id||'page:simulateur-web-body-light',title:selected?selected.name.replace(/^VH_M_/,'').replaceAll('_',' '):'Atlas anatomique léger',historyMode});
+}
+function restoreLocation(){
+ const state=bodyReaderState(location.href,catalogue,GROUPS);
+ $('system').value=state.system;$('search').value=state.query;$('view').value=state.view;
+ selected=catalogue.records.find(r=>r.id===state.structure)||null;
+ // A valid object link takes precedence over stale filters attached to that link.
+ if(selected&&!filterLite(catalogue,{system:state.system,query:state.query}).includes(selected)){$('system').value=selected.system;$('search').value='';}
+ refresh();
+}
 const el=(tag,cls,text)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=String(text);return node};
 function svgEl(tag,attributes={},label){
  const node=document.createElementNS(svgNS,tag);
@@ -48,6 +60,7 @@ function select(index){
  if(!record||!filtered.some(r=>r.index===record.index))return;
  selected=record;
  details(selected);draw();
+ share('push');
  for(const b of $('results').querySelectorAll('button[data-source-index]'))b.setAttribute('aria-current',String(b.dataset.sourceIndex===String(index)));
 }
 function list(){
@@ -69,18 +82,21 @@ function refresh(reset=true){
  filtered=filterLite(catalogue,{system:$('system').value,query:q});
  if(!filtered.some(x=>x.index===selected?.index))selected=filtered[0]||null;
  details(selected);list();draw();
+ share();
 }
 async function start(){
  try{
   const response=await fetch('../models/body-display.json',{cache:'no-store'});
   if(!response.ok)throw Error('Inventaire indisponible (HTTP '+response.status+')');
   catalogue=makeLiteCatalogue(await response.json());
+  $('search').maxLength=120;
   $('loading').hidden=true;$('app').hidden=false;
   $('system').addEventListener('change',()=>refresh());
   $('search').addEventListener('input',()=>{if($('search').value.trim()&&$('system').value!=='all')$('system').value='all';refresh();});
-  $('view').addEventListener('change',draw);
+  $('view').addEventListener('change',()=>{draw();share('push');});
   $('more').onclick=()=>{visibleRows+=45;list();};
-  refresh();
+  window.addEventListener('popstate',restoreLocation);
+  restoreLocation();
  }catch(e){
   $('loading').setAttribute('role','alert');
   $('loading').textContent='L’explorateur léger est indisponible : '+e.message+'. Ouvrir les observations humaines et les dossiers reste possible via la navigation.';
