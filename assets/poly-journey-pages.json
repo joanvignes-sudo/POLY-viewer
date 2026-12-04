@@ -65,6 +65,16 @@
     "title": "Comprendre POLY · Par où commencer ?"
   },
   {
+    "path": "connaissances.html",
+    "section": "contribuer",
+    "title": "Rechercher une fiche"
+  },
+  {
+    "path": "contribuer.html",
+    "section": "contribuer",
+    "title": "Contribuer et débattre"
+  },
+  {
     "path": "corps.html",
     "section": "corps",
     "title": "Le corps en mouvement"
@@ -103,6 +113,16 @@
     "path": "etat-scientifique.html",
     "section": "preuves",
     "title": "État canonique v0.129.0"
+  },
+  {
+    "path": "feuille-de-route.html",
+    "section": "contribuer",
+    "title": "Vers une simulation multi-échelle"
+  },
+  {
+    "path": "fiche.html",
+    "section": "contribuer",
+    "title": "Fiche de référence"
   },
   {
     "path": "glossaire.html",

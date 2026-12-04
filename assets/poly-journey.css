@@ -55,3 +55,16 @@ html[data-poly-journey] [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){html[data-poly-journey]{scroll-behavior:auto}html[data-poly-journey] *{scroll-behavior:auto;transition:none}}
 @media print{html[data-poly-journey]{--journey-bg:#fff;--journey-panel:#fff;--journey-ink:#111;--journey-muted:#333;--journey-line:#888;--journey-cyan:#17475a;--journey-lime:#25400a;--journey-violet:#49326f}html[data-poly-journey] .poly-wayfinding,html[data-poly-journey] .poly-local-links{display:none}html[data-poly-journey] body{background:white;color:black}html[data-poly-journey] :is(h1,h2,h3,p,a,.card strong){color:#111!important}}
 html[data-poly-embedded] .poly-wayfinding,html[data-poly-embedded] .poly-start{display:none}
+html[data-poly-journey] .poly-context-wrap{box-sizing:border-box;grid-column:1/-1;width:100%;margin:0;padding:0 clamp(18px,4vw,48px);background:#10111b;color:var(--journey-ink);font:400 1rem/1.5 system-ui;border-bottom:1px solid var(--journey-line)}
+html[data-poly-journey] .poly-context-wrap>details{max-width:1400px;margin:auto;padding:0;border:0}
+html[data-poly-journey] .poly-context-wrap summary{cursor:pointer;padding:12px 0;min-height:44px;font-size:.875rem;color:var(--journey-muted);font-weight:650}
+html[data-poly-journey] #poly-context{padding:0 0 16px;max-width:1400px;margin:auto}
+html[data-poly-journey] .poly-context-kicker{display:none}
+html[data-poly-journey] .poly-context-title{color:var(--journey-ink);font-weight:750;margin:4px 0 12px}
+html[data-poly-journey] .poly-context-actions{display:flex;flex-wrap:wrap;gap:8px}
+html[data-poly-journey] .poly-context-actions :is(a,button){box-sizing:border-box;font:600 .875rem/1.5 system-ui;min-height:44px;margin:0;padding:10px 14px;border:1px solid var(--journey-line);border-radius:100px;text-decoration:none;background:#232438;color:var(--journey-cyan);cursor:pointer;width:auto}
+html[data-poly-journey] .poly-copy-status{font-size:.875rem;margin:10px 0 0}
+html[data-poly-journey] .poly-copy-status:empty{display:none}
+html[data-poly-journey] .poly-copy-status textarea{display:block;width:100%;max-width:900px;min-height:100px;padding:12px}
+html[data-poly-embedded] .poly-context-wrap{display:none}
+@media print{html[data-poly-journey] .poly-context-wrap{display:none}}

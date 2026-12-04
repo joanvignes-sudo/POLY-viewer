@@ -1,0 +1,25 @@
+/* Two guided reading paths, usable without scripts or a registered profile. */
+.learning-choices { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin: 26px 0; }
+.learning-choices a { display: inline-flex; align-items: center; min-height: 48px; padding: 12px 0; font-weight: 750; }
+.learning-choices a.primary { padding: 12px 20px; }
+.learning-route { scroll-margin-top: 24px; border: 1px solid #5b6544; border-radius: 24px; padding: clamp(20px, 3vw, 34px); background: #151a16; }
+.learning-route-pro { border-color: #5e517a; background: #181522; }
+.learning-route > h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); max-width: 820px; line-height: 1.12; }
+.learning-route > p { max-width: 80ch; }
+.learning-route .learning-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding: 0; list-style: none; counter-reset: learning-step; }
+.learning-steps > li { position: relative; counter-increment: learning-step; min-width: 0; border: 1px solid #434c40; border-radius: 18px; padding: 22px; background: #101611; }
+.learning-route-pro .learning-steps > li { background: #13111d; border-color: #49405d; }
+.learning-steps > li::before { content: "Action " counter(learning-step); display: inline-block; color: #d5ff58; font-size: .875rem; font-weight: 800; letter-spacing: .04em; }
+.learning-route-pro .learning-steps > li::before { color: #b7a4ff; }
+.learning-steps h3 { font-size: 1.35rem; line-height: 1.2; margin: 14px 0; }
+.learning-steps p { font-size: 1rem; line-height: 1.65; }
+.learning-steps a { display: inline-block; min-height: 44px; padding: 10px 0; font-weight: 750; }
+.learning-steps .learning-definition { margin-top: 18px; padding: 10px 0; border-color: #444752; }
+.learning-definition summary { font-size: .9375rem; line-height: 1.5; padding: 8px 0; }
+.learning-definition p { font-size: .9375rem; }
+.learning-outcome { border-top: 1px solid #51534a; margin-top: 24px; padding-top: 8px; }
+.learning-outcome h3 { font-size: 1.2rem; margin-bottom: 8px; }
+.learning-outcome p { max-width: 85ch; font-size: 1rem; }
+.learning-outcome a { text-underline-offset: 3px; }
+@media (max-width: 950px) { .learning-route .learning-steps { grid-template-columns: 1fr; } }
+@media (max-width: 540px) { .learning-route { padding: 20px 16px; } .learning-steps > li { padding: 20px; } .learning-choices { gap: 8px 18px; } }
