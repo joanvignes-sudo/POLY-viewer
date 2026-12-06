@@ -84,6 +84,8 @@ function chooseManual(mode){
  if(!['stand','run','sit','lie','eat'].includes(mode)||postureBlocked()||(!adapter.listSourceIndices().length&&!avatarBones?.state.enabled))return;
  if(mode==='stand'){restPose();scheduleRender();return;}
  pauseMotion();pauseManual();if(!manualView)manualView={target:target.toArray(),distance,azimuth,elevation};cameraHistory.clear();manualMode=mode;manualTime=0;historicalPosture.apply(mode,0);
+ // Commit the controls synchronously with the posture; a queued render is not a UI lock.
+ postureUI();
  if(mode==='lie'){target.set(0,.45,0);distance=7.2;elevation=.8;azimuth=.35;}else if(['sit','eat'].includes(mode)){target.set(0,1.32,.25);distance=6.5;elevation=.12;azimuth=.35;}else{target.set(0,1.75,0);distance=7.7;elevation=.04;azimuth=.25;}
  $('regional-pose-status').textContent='Posture / geste historique illustratif, sans mobilier ni ustensile ajouté. Temps de présentation uniquement ; aucun contact, force, activation, sommeil ou digestion calculé. Réseau documentaire de marche suspendu dans ces postures.';updateCamera();
 }
@@ -696,9 +698,9 @@ async function start(){
   $('isolate-source').onclick=()=>openInspection(true);
   $('load-inspection').onclick=loadInspection;$('brain-load').onclick=loadBrain;$('brain-unload').onclick=unloadBrain;$('brain-budget').onchange=unloadBrain;$('hand-load').onclick=loadHand;$('hand-unload').onclick=unloadHand;$('regional-nmj-load').onclick=loadNeuromuscular;$('regional-nerves-load').onclick=loadNerves;$('regional-nerves-unload').onclick=unloadNerves;$('regional-cogitate-load').onclick=loadCogitate;$('regional-cogitate-unload').onclick=unloadCogitate;$('regional-recovered-load').onclick=loadRecovered;$('regional-recovered-unload').onclick=unloadRecovered;$('regional-avatar-load').onclick=loadAvatarBones;$('regional-avatar-unload').onclick=unloadAvatarBones;$('regional-avatar-budget').onchange=unloadAvatarBones;
   $('close-inspection').onclick=()=>{inspector.close();refreshStructures();scheduleRender()};
-  $('motion-phase').oninput=()=>{endManual();pauseMotion();sampler.apply(elapsed=Number($('motion-phase').value),rig.uniforms);scheduleRender()};
+  $('motion-phase').oninput=()=>{if($('motion-phase').disabled||manualMode!=='stand'||postureBlocked()||!sampler)return;endManual();pauseMotion();sampler.apply(elapsed=Number($('motion-phase').value),rig.uniforms);scheduleRender()};
   $('motion-rest').onclick=()=>{restPose();scheduleRender()};
-  $('motion-play').onclick=()=>{if(playing)pauseMotion();else if(!failedContext&&(adapter.listSourceIndices().length||avatarBones)){endManual();playing=true;lastFrame=null;$('motion-play').textContent='Pause';motionText('Lecture de la marche');scheduleRender()}};
+  $('motion-play').onclick=()=>{if($('motion-play').disabled||manualMode!=='stand'||postureBlocked()||!sampler)return;if(playing)pauseMotion();else if(!failedContext&&(adapter.listSourceIndices().length||avatarBones)){endManual();playing=true;lastFrame=null;$('motion-play').textContent='Pause';motionText('Lecture de la marche');scheduleRender()}};
   startupMark('controls:create');newStore();bindPointer();resetCamera();createDocumentary();
   loadMotion();loadNetwork();
   $('regional-activity-props').onchange=toggleActivityProps;

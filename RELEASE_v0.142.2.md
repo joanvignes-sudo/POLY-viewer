@@ -16,3 +16,5 @@ Aucun modèle, solveur, maillage ou jeu de données scientifique n'est modifié.
 [Version précédente](RELEASE_v0.142.1.md) · [Périmètre public](PUBLICATION_SCOPE.json)
 
 Correctifs de synchronisation : registre public à la même version sans changement des 1 094 enregistrements ni de leur empreinte ; lien de récupération vers la section cerveau et test de la destination effective (section visible, commande de chargement accessible, 3D non chargée automatiquement), au lieu de l'ancien titre de page. Les contrôles de connaissances et navigation ont réussi sur le commit précédent ; nouvelle vérification requise après ces changements.
+
+Contrôle navigateur du 6 décembre : récupération légère sur ordinateur et mobile réussie ; échec ultérieur du contrôle de posture régionale sur le verrou de marche. Correctif candidat : synchroniser immédiatement les commandes de marche avec le changement de posture et refuser leurs événements pendant une autre posture. Assertions historiques conservées, deux vérifications immédiates ajoutées. Les recettes graphiques, maillages et données sont inchangés ; nouveau contrôle intégral requis.
