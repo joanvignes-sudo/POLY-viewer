@@ -14,3 +14,5 @@ Les contrôles publics de connaissances/navigation et des états de contribution
 Aucun modèle, solveur, maillage ou jeu de données scientifique n'est modifié. Aucun résultat ni fichier du dépôt scientifique privé n'est transféré. Les ateliers locaux restent locaux ; aucune simulation physiologique intégrale validée n'est annoncée. Le manifeste global historique 0.142.0 n'est pas régénéré ; le diff Git trace cette édition.
 
 [Version précédente](RELEASE_v0.142.1.md) · [Périmètre public](PUBLICATION_SCOPE.json)
+
+Correctifs de synchronisation : registre public à la même version sans changement des 1 094 enregistrements ni de leur empreinte ; lien de récupération vers la section cerveau et test de la destination effective (section visible, commande de chargement accessible, 3D non chargée automatiquement), au lieu de l'ancien titre de page. Les contrôles de connaissances et navigation ont réussi sur le commit précédent ; nouvelle vérification requise après ces changements.
