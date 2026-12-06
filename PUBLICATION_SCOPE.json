@@ -1,5 +1,5 @@
 {
-  "version": "0.142.1",
+  "version": "0.142.2",
   "canonical_direction": "Canon v0.92 conservé ; stabilité et première référence anatomique humaine",
   "chains": 14,
   "canonical_nodes": 172,
@@ -333,7 +333,7 @@
     "scientific_or_human_validation": false,
     "documentation": "publication/v0.130.0/GUIDE.md"
   },
-  "previous_public_version": "0.141.1",
+  "previous_public_version": "0.142.1",
   "technical_review_preserved": "0.128.1",
   "human_prediction_validated": false,
   "integrated_simulator": "index.html",
@@ -399,5 +399,18 @@
     "canonical_direction_unchanged": true,
     "baseline_manifest_version": "0.142.0",
     "manifest_status": "Historical full inventory not regenerated in this editorial update; see RELEASE_v0.142.1.md"
+  },
+  "public_knowledge_navigation": {
+    "date": "2026-12-04",
+    "references": 1094,
+    "active_pages": 84,
+    "stable_identifiers": true,
+    "public_contributions_manual": true,
+    "local_workshops_published_as_readers": false,
+    "scientific_validation": false,
+    "source_prs": [
+      27,
+      28
+    ]
   }
 }
