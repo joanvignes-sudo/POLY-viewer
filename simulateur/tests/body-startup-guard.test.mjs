@@ -8,7 +8,7 @@ test('full-body status starts busy and fallback stays outside inert main',()=>{
  assert.match(html,/<main aria-busy="true" inert>/);
  assert.match(html,/<\/main><section id="body-startup-fallback" hidden role="alert"/);
  assert.match(html,/id="body-retry"/);
- assert.match(html,/href="cerveau\.html"/);
+ assert.match(html,/<section id="body-startup-fallback"[^>]*>[\s\S]*?<a href="cerveau\.html#cerveau">Explorer le cerveau<\/a>/);
  assert.match(html,/href="observations-lumiere\.html"/);
  assert.match(html,/href="recherche\.html"/);
 });
