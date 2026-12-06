@@ -21,9 +21,12 @@ const base=process.env.POLY_BASE_URL||'http://127.0.0.1:8123';
    assert.equal(await page.locator('main').getAttribute('inert'),'');
    assert.equal(await page.locator('#body-retry').isEnabled(),true);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth),false,'Recovery causes horizontal overflow');
-   await page.locator('#body-startup-fallback a[href="cerveau.html"]').click();
-   await page.waitForURL(/\/simulateur\/web\/cerveau\.html/);
-   assert.match(await page.title(),/Cerveau & conscience/);
+   await page.locator('#body-startup-fallback a[href="cerveau.html#cerveau"]').click();
+   await page.waitForURL(/\/simulateur\/web\/cerveau\.html#cerveau$/);
+   await page.locator('#cerveau').waitFor({state:'visible'});
+   assert.match(await page.locator('#brain-title').innerText(),/cerveau/i);
+   assert.equal(await page.locator('#load-brain').isVisible(),true);
+   assert.equal(await page.locator('#brain-canvas').isVisible(),false);
    results.push({viewport:mobile?'390x844 touch':'1440x900 desktop',simulated_binary_failure:true,visible_fallback:true,accessible_after_inert_main:true,lightweight_route:true});
    await context.close();
   }

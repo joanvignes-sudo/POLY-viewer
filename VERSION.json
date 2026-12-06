@@ -1,9 +1,9 @@
 {
-  "version": "0.142.1",
-  "date": "2026-11-25",
+  "version": "0.142.2",
+  "date": "2026-12-06",
   "entry": "index.html",
-  "release": "RELEASE_v0.142.1.md",
-  "previous_public_version": "0.142.0",
-  "previous_public_commit": "6c054467dd228068aa167e5cad6a3a91f263791d",
+  "release": "RELEASE_v0.142.2.md",
+  "previous_public_version": "0.142.1",
+  "previous_public_commit": "23c1d86dbb535333c74bc8964a2a8ef90b1d8fbf",
   "review_version_preserved": "0.128.1"
 }
